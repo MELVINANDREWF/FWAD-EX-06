@@ -1,7 +1,7 @@
 /* =====================================================================
    SIMPLE CALCULATOR (Variables, Functions, Loops, Conditionals)
    ===================================================================== */
-const OPERATOR_SYMBOLS = { "+": "+", "-": "\u2212", "*": "\u00d7", "/": "\u00f7" };
+const OPERATOR_SYMBOLS = { "+": "+", "-": "\u2212", "*": "\u00d7", "/": "\u00f7", "%": "mod" };
 const DIVIDE_BY_ZERO_MESSAGE = "Cannot divide by zero";
 const ERROR_MESSAGE = "Invalid operation";
 
@@ -115,6 +115,11 @@ function computeResult(firstStr, secondStr, operator) {
       return { error: DIVIDE_BY_ZERO_MESSAGE };
     }
     result = num1 / num2;
+  } else if (operator === "%") {
+    if (num2 === 0) {
+      return { error: DIVIDE_BY_ZERO_MESSAGE };
+    }
+    result = num1 % num2;
   } else {
     return { error: ERROR_MESSAGE };
   }
@@ -234,7 +239,7 @@ document.addEventListener("keydown", function (event) {
     appendDigit(key);
   } else if (key === ".") {
     appendDecimal();
-  } else if (key === "+" || key === "-" || key === "*" || key === "/") {
+  } else if (key === "+" || key === "-" || key === "*" || key === "/" || key === "%") {
     event.preventDefault();
     chooseOperator(key);
   } else if (key === "Enter" || key === "=") {
