@@ -31,5 +31,8 @@ PROGRAM :
 
 OUTPUT:
 
+<img width="1920" height="1080" alt="Screenshot 2026-12-16 225041" src="https://github.com/user-attachments/assets/dfd4b134-da02-484b-95f5-dc9b40b0d961" />
+
+
 RESULT:
 The program for designing a standard calculator using HTML, CSS, and JavaScript is executed successfully.
